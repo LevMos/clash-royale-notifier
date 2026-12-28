@@ -392,7 +392,6 @@ def check_new_battles():
         logging.error(f"Battle check error: {e}")
 def send_daily_reports():
     try:
-        f"📊 <b>Daily Report — {html.escape(name)}</b>\n\n"
         today = datetime.now(timezone.utc).date()
         users = supabase.table("users") \
             .select("id, daily_player_tag, player_name") \
@@ -457,7 +456,7 @@ def send_daily_reports():
             if gif:
                 send_gif(chat_id, gif)
             message = (
-                f"📊 <b>Daily Report — {name}</b>\n\n"
+                f"📊 <b>Daily Report — {html.escape(name)}</b>\n\n"
                 f"🎮 Games: {total}\n"
                 f"🏆 Wins: {wins}\n"
                 f"❌ Losses: {losses}\n"
